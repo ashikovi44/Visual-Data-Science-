@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Economy Dashboard</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i data-lucide="globe" class="brand-icon"></i>
+                <span class="brand-text">EcoVis</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Overview</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="trending-up"></i>
+                    <span>Trends</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="map"></i>
+                    <span>Countries</span>
+                </a>
+            </nav>
+
+            <div class="upload-section">
+                <p class="upload-label">Data Source</p>
+                <label for="csvUpload" class="upload-btn">
+                    <i data-lucide="upload"></i>
+                    <span>Upload CSV</span>
+                </label>
+                <input type="file" id="csvUpload" accept=".csv" hidden>
+                <div id="fileStatus" class="file-status">No file loaded</div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="header-titles">
+                    <h1>Global Economic Indicators</h1>
+                    <p class="subtitle">Interactive visualization of world economic data</p>
+                </div>
+                <div class="controls">
+                    <div class="select-wrapper">
+                        <i data-lucide="filter" class="select-icon"></i>
+                        <select id="countrySelect">
+                            <option value="">Select Country</option>
+                        </select>
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                <!-- Key Metrics Cards -->
+                <div class="stat-card">
+                    <div class="stat-icon rise">
+                        <i data-lucide="dollar-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total GDP</h3>
+                        <p id="totalGDP" class="stat-value">--</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i data-lucide="users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Population</h3>
+                        <p id="totalPop" class="stat-value">--</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon fall">
+                        <i data-lucide="percent"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Inflation Avg</h3>
+                        <p id="avgInflation" class="stat-value">--</p>
+                    </div>
+                </div>
+
+                <!-- Main Chart -->
+                <div class="chart-container main-chart">
+                    <div class="chart-header">
+                        <h2>Economic Trends Over Time</h2>
+                        <div class="chart-actions">
+                            <button class="action-btn active" data-metric="GDP">GDP</button>
+                            <button class="action-btn" data-metric="Population">Pop.</button>
+                        </div>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Secondary Charts -->
+                <div class="chart-container secondary-chart">
+                    <div class="chart-header">
+                        <h2>Regional Distribution</h2>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="distChart"></canvas>
+                    </div>
+                </div>
+                
+                 <div class="chart-container secondary-chart">
+                    <div class="chart-header">
+                        <h2>Growth Comparison</h2>
+                    </div>
+                     <div class="canvas-wrapper">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
